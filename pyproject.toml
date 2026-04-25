@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-arena-langgraph"
+version = "0.1.0"
+description = "LangGraph-based Agent Arena competitor using FastMCP and LiteLLM"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastmcp>=3.2,<4",
+  "httpx>=0.28,<0.29",
+  "langgraph>=0.2.70,<2",
+  "openai>=2.30,<3",
+  "pydantic>=2.12,<3",
+  "pydantic-settings>=2.13,<3",
+  "python-dotenv>=1.2,<2",
+  "typer>=0.24,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9,<10",
+  "pytest-cov>=4,<5",
+  "ruff>=0.15,<1",
+]
+observability = [
+  "opentelemetry-sdk>=1.40,<2",
+  "traceloop-sdk>=0.36,<1",
+]
+
+[project.scripts]
+agent-arena = "agent_arena.cli:app"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

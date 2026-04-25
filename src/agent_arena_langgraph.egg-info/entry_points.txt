@@ -1,0 +1,2 @@
+[console_scripts]
+agent-arena = agent_arena.cli:app
