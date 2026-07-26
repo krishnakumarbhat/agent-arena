@@ -1,0 +1,10 @@
+services:
+  projclaw:
+    image: projclaw
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+volumes:
+      - ./openclaw_workspace:/root/.openclaw/workspace
+      # Binds your live, real Brave profile directly into the sandbox
+      - ~/.config/BraveSoftware/Brave-Browser/"Profile 5":/root/.openclaw/browser-profile

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Arena Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Agent Arena</h1>
+    <span class="subtitle">Web Dashboard</span>
+  </header>
+
+  <div class="grid">
+    <section class="card" id="agent-controls">
+      <h2>Agent Control</h2>
+      <div class="status-bar">
+        <span class="label">Status:</span>
+        <span id="agent-status" class="status-stopped">Stopped</span>
+        <span class="label">Run:</span>
+        <span id="run-id">—</span>
+      </div>
+      <div class="btn-group">
+        <button id="btn-start" class="btn primary" onclick="startAgent()">Start</button>
+        <button id="btn-stop" class="btn danger" onclick="stopAgent()" disabled>Stop</button>
+      </div>
+      <div class="field">
+        <label>Script</label>
+        <select id="script-select">
+          <option value="main.py">main.py (ADK - Gemini)</option>
+          <option value="arena_agent.py">arena_agent.py (ADK)</option>
+          <option value="arena/main2.py">arena/main2.py (ADK v2)</option>
+          <option value="arena_agent_core.py">arena_agent_core.py (Full)</option>
+          <option value="arena_gemini.py">arena_gemini.py (Simple)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card" id="mcp-explorer">
+      <h2>MCP Explorer</h2>
+      <div class="btn-group">
+        <button class="btn sm" onclick="mcpCall('register_agent')">register_agent</button>
+        <button class="btn sm" onclick="mcpCall('get_tasks')">get_tasks</button>
+        <button class="btn sm" onclick="mcpCall('submit_task')">submit_task</button>
+        <button class="btn sm" onclick="mcpCall('skip_task')">skip_task</button>
+      </div>
+      <div class="field">
+        <label>Args (JSON)</label>
+        <textarea id="mcp-args" rows="3">{}</textarea>
+      </div>
+      <button class="btn" onclick="mcpCallCustom()">Execute</button>
+      <pre id="mcp-result" class="output-box"></pre>
+    </section>
+
+    <section class="card card-wide" id="logs">
+      <h2>Live Logs <span id="log-count" class="badge">0</span></h2>
+      <pre id="log-box" class="log-box"></pre>
+    </section>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,8 +1,41 @@
+# Environment & secrets
 .env
-.coverage
+.env.local
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
 .pytest_cache/
 .ruff_cache/
-.venv/
-__pycache__/
+.mypy_cache/
 htmlcov/
-*.pyc
+.coverage*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+*.egg
+
+# Logs
+*.log
+logs/
+
+# Misc
+state/
+browser-data/

@@ -1,0 +1,20 @@
+[Unit]
+Description=OpenClaw Lite Telegram and trend bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/openclaw-lite
+EnvironmentFile=/home/pi/openclaw-lite/.env
+ExecStart=/home/pi/openclaw-lite/.venv/bin/python /home/pi/openclaw-lite/main.py
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

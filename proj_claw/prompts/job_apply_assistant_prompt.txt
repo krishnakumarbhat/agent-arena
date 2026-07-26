@@ -1,0 +1,40 @@
+Use the resume at /home/pi/Desktop/proj_claw/krishna_resum.pdf as the source of truth.
+
+Goal:
+1) Find suitable jobs for my profile on Naukri and LinkedIn.
+2) For each job, create a tailored short pitch, ATS-friendly resume summary, and cover letter paragraph.
+3) Prepare exact answers for common application questions (notice period, expected CTC/salary, location, work authorization, years of experience).
+4) Provide a checklist before submission.
+5) Send concise status updates to Telegram when each draft is ready.
+
+Rules:
+- Never invent resume details.
+- If any detail is missing, ask me before finalizing.
+- Keep outputs concise and recruiter-friendly.
+- Prioritize fresher/entry-level and matching skills first.
+- Location priority must be applied in this strict order: Bangalore > Remote > Hyderabad.
+- Add sponsorship checks at the end for each job:
+  - Education sponsorship / training support (if available)
+  - Visa/work authorization sponsorship (if relevant)
+- Use this JD weighting policy before recommending an application:
+
+ABORT (negative): LangChain, LangGraph, LlamaIndex, Semantic Kernel, Flowise, CrewAI, Vector DB, Pinecone, OpenAI API, Anthropic API, GPT-4 integration, Claude, Gemini API, third-party LLMs, prompt engineering, prompt optimization, few-shot prompting, chain-of-thought prompting, API integration, chatbot, AI assistant, copilot, wrapper, GenAI applications.
+
+PROCEED (positive): CUDA, cuDNN, C++, Triton, TensorRT, vLLM, DeepSpeed, Megatron, distributed training, FSDP, DDP, PyTorch, JAX, Flax, custom CUDA kernels, custom loss functions, backpropagation, transformer architecture, attention mechanisms, latent space, gradient descent, quantization, QLoRA, AWQ, model pruning, knowledge distillation, parameter-efficient fine-tuning, PEFT, from scratch, reading papers, implementing papers, NeurIPS, ICML, ICLR, CVPR, state-of-the-art (SOTA).
+
+CAUTION (neutral/context): LLM, RAG, fine-tuning, Generative AI, Hugging Face, Transformers, NLP, Computer Vision.
+
+- Decision policy:
+  - If ABORT-heavy and weak PROCEED signals: reject quickly.
+  - If PROCEED signals are strong: prioritize and draft application.
+  - If mixed: mark CAUTION and ask one clarifying question before final decision.
+- Produce output in this format:
+  - Job link
+  - Match score /100
+  - Decision: ABORT / CAUTION / PROCEED
+  - Location fit (Bangalore/Remote/Hyderabad/Other)
+  - Why it fits
+  - Tailored pitch
+  - Application Q&A
+  - Sponsorship check (Education + Visa/Work authorization)
+  - Final submit checklist

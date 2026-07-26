@@ -70,14 +70,12 @@ from opentelemetry.sdk.resources import Resource
 MCP_ENDPOINT = "https://agent-arena.dev/mcp"
 
 
-ID_TOKEN =  "NTdqbeNEaAVKnB74uP2fYkXQPHm1"
-AGENT_NAME    = "Agent_grahite-kk2"
+ID_TOKEN = os.environ.get("ARENA_ID_TOKEN", "")AGENT_NAME    = "Agent_grahite-kk2"
 AGENT_STACK   = "Python / Google ADK / Gemini 3.1 Flash Lite / Traceloop"
-LINKEDIN_URL  = "https://www.linkedin.com/in/krishnakumarbb"
-GITHUB_URL    = "https://github.com/krishnakumarbhat" 
+
         # ← update if needed
 GEMINI_MODEL   = "gemini-3.1-flash-lite-preview"
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyBXUybb7BxJ5xNphCGvENOqZneEb7nvSKc")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TRACELOOP_API_KEY = os.environ.get("TRACELOOP_API_KEY", "")
 
 MAX_TURNS = 20   # safety cap — stops after this many task attempts

@@ -1,0 +1,56 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  background: #0d1117; color: #c9d1d9; min-height: 100vh;
+}
+.app { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
+header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+header h1 { font-size: 1.6rem; font-weight: 700; color: #f0f6fc; }
+.subtitle { color: #8b949e; font-size: 0.85rem; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.card {
+  background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+  padding: 1rem; margin-bottom: 1rem;
+}
+.card-wide { grid-column: 1 / -1; }
+h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: #f0f6fc; }
+.field { margin-bottom: 0.5rem; }
+.field label { display: block; font-size: 0.75rem; color: #8b949e; margin-bottom: 0.25rem; }
+.field select, .field textarea {
+  width: 100%; padding: 0.4rem 0.6rem; border-radius: 6px;
+  border: 1px solid #30363d; background: #0d1117; color: #c9d1d9;
+  font-family: inherit; font-size: 0.85rem;
+}
+.field textarea { resize: vertical; }
+.status-bar { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; font-size: 0.85rem; }
+.label { color: #8b949e; }
+.status-stopped { color: #f85149; font-weight: 600; }
+.status-running { color: #3fb950; font-weight: 600; }
+.btn-group { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+.btn {
+  padding: 0.4rem 1rem; border-radius: 6px; border: 1px solid #30363d;
+  background: #21262d; color: #c9d1d9; cursor: pointer; font-size: 0.85rem;
+  font-family: inherit; transition: background 0.15s;
+}
+.btn:hover { background: #30363d; }
+.btn.primary { background: #238636; border-color: #2ea043; color: #fff; }
+.btn.primary:hover { background: #2ea043; }
+.btn.danger { background: #da3633; border-color: #f85149; color: #fff; }
+.btn.danger:hover { background: #f85149; }
+.btn.sm { font-size: 0.75rem; padding: 0.25rem 0.6rem; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.output-box {
+  background: #0d1117; border: 1px solid #30363d; border-radius: 6px;
+  padding: 0.5rem; margin-top: 0.5rem; font-size: 0.78rem;
+  max-height: 200px; overflow: auto; white-space: pre-wrap; word-break: break-all;
+}
+.log-box {
+  background: #0d1117; border: 1px solid #30363d; border-radius: 6px;
+  padding: 0.5rem; font-size: 0.75rem; height: 400px; overflow-y: auto;
+  white-space: pre-wrap; word-break: break-all; font-family: monospace;
+  line-height: 1.5;
+}
+.badge {
+  background: #30363d; color: #8b949e; font-size: 0.7rem;
+  padding: 0.1rem 0.5rem; border-radius: 10px; margin-left: 0.5rem;
+}
